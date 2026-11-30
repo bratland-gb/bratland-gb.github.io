@@ -1,0 +1,559 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VERITY — Classified Archive</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+    --green: #8ACE00;
+    --black: #080808;
+    --white: #f5f5f5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--green);
+    color: var(--black);
+    font-family: 'Space Mono', monospace;
+    overflow-x: hidden;
+}
+
+header {
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid black;
+}
+
+.logo {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 25px;
+}
+
+nav a {
+    color: black;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero small {
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 35px;
+}
+
+.hero h1 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(90px, 20vw, 240px);
+    letter-spacing: -14px;
+    line-height: .8;
+    transform: rotate(-3deg);
+    animation: flicker 4s infinite;
+}
+
+@keyframes flicker {
+    0%, 95%, 100% { opacity: 1; }
+    96% { opacity: .4; }
+    97% { opacity: 1; }
+    98% { opacity: .6; }
+}
+
+.hero p {
+    max-width: 500px;
+    margin-top: 45px;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.warning {
+    background: black;
+    color: var(--green);
+    padding: 15px;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+section {
+    padding: 100px 10%;
+}
+
+.dark {
+    background: var(--black);
+    color: var(--green);
+}
+
+.section-title {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(45px, 8vw, 90px);
+    letter-spacing: -5px;
+    margin-bottom: 35px;
+    text-transform: uppercase;
+}
+
+.content {
+    max-width: 800px;
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+.highlight {
+    background: black;
+    color: var(--green);
+    padding: 2px 5px;
+    font-weight: bold;
+}
+
+.dark .highlight {
+    background: var(--green);
+    color: black;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.info-card {
+    border: 2px solid black;
+    padding: 25px;
+    min-height: 160px;
+    transition: .2s;
+}
+
+.dark .info-card {
+    border-color: var(--green);
+}
+
+.info-card:hover {
+    background: black;
+    color: var(--green);
+    transform: translateY(-5px);
+}
+
+.info-card h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.quote {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(25px, 5vw, 55px);
+    text-align: center;
+    text-transform: uppercase;
+    line-height: 1.3;
+}
+
+.timeline {
+    border-left: 3px solid var(--green);
+    padding-left: 30px;
+    margin-top: 40px;
+}
+
+.event {
+    margin-bottom: 45px;
+}
+
+.event h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.image-placeholder {
+    margin-top: 40px;
+    border: 2px solid black;
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 35px;
+    text-align: center;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(0,0,0,.08) 10px,
+        rgba(0,0,0,.08) 20px
+    );
+}
+
+.dark .image-placeholder {
+    border-color: var(--green);
+}
+
+.secret {
+    cursor: pointer;
+    user-select: none;
+    text-decoration: underline;
+}
+
+.secret-message {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    background: black;
+    color: var(--green);
+    font-weight: bold;
+}
+
+.secret-message.show {
+    display: block;
+}
+
+footer {
+    background: black;
+    color: var(--green);
+    padding: 60px 20px;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+footer h2 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 50px;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 5px;
+        font-size: 9px;
+    }
+
+    .hero h1 {
+        letter-spacing: -7px;
+    }
+
+    section {
+        padding: 70px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">VERITY.exe</div>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#lore">Lore</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#secrets">Secrets</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <small>THATMOB ARG // UNOFFICIAL CHARACTER ARCHIVE</small>
+    <h1>VERITY</h1>
+    <p>
+        "The world remembers what the player forgets."
+        <br><br>
+        SUBJECT IDENTIFIED: VERITY
+        <br>
+        STATUS: MISSING
+    </p>
+</div>
+
+<div class="warning">
+    ⚠ CLASSIFIED FILE // ACCESSING THIS ARCHIVE MAY CAUSE DATA CORRUPTION ⚠
+</div>
+
+<section id="about">
+
+    <h2 class="section-title">WHO IS HE?</h2>
+
+    <div class="content">
+        <p>
+            Verity was once an ordinary player.
+            At least, that is what the surviving records suggest.
+            He was curious, observant, and obsessed with discovering
+            things that other players considered meaningless.
+        </p>
+        <br>
+        <p>
+            He spent most of his time exploring abandoned structures,
+            searching through corrupted chunks, and documenting
+            strange phenomena hidden beneath the world.
+        </p>
+        <br>
+        <p>
+            But something changed.
+        </p>
+        <br>
+        <p>
+            After discovering a structure that should not have
+            existed, Verity slowly disappeared from the records.
+            His username remained. His buildings remained.
+            But he himself was nowhere to be found.
+        </p>
+    </div>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <h3>FULL NAME</h3>
+            <p>Verity</p>
+        </div>
+
+        <div class="info-card">
+            <h3>PRONOUNS</h3>
+            <p>He / Him</p>
+        </div>
+
+        <div class="info-card">
+            <h3>STATUS</h3>
+            <p>Missing</p>
+        </div>
+
+        <div class="info-card">
+            <h3>PERSONALITY</h3>
+            <p>Curious, paranoid, intelligent, secretive.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>KNOWN LOCATION</h3>
+            <p>Unknown coordinates.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>LAST ACTIVITY</h3>
+            <p>Exploring the underground archive.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="dark" id="lore">
+
+    <h2 class="section-title">THE STORY</h2>
+
+    <div class="content">
+
+        <p>
+            Before everything happened, Verity was fascinated
+            by the strange inconsistencies appearing in his world.
+            Blocks would disappear overnight. Signs appeared in
+            places he had never visited. Sometimes, his own
+            messages appeared in chat before he had typed them.
+        </p>
+
+        <br>
+
+        <p>
+            At first, he blamed corrupted save files.
+            Then he started finding structures containing
+            information about events that had not happened yet.
+        </p>
+
+        <br>
+
+        <p>
+            One night, Verity discovered an underground room.
+            It contained several books, a broken clock, and a
+            single sign reading:
+        </p>
+
+        <br>
+
+        <p class="highlight">
+            "YOU WERE NEVER SUPPOSED TO FIND THIS PLACE."
+        </p>
+
+        <br>
+
+        <p>
+            He began investigating the room, convinced that
+            it was connected to the strange activity in his world.
+            But the more he discovered, the less the world
+            seemed to follow its own rules.
+        </p>
+
+        <br>
+
+        <p>
+            His final recorded message was short:
+        </p>
+
+        <br>
+
+        <p class="highlight">
+            "I THINK SOMETHING IS PLAYING THE WORLD INSTEAD OF ME."
+        </p>
+
+        <div class="image-placeholder">
+            [ IMAGE NOT FOUND ]
+        </div>
+
+    </div>
+</section>
+
+<section>
+
+    <div class="quote">
+        "I WAS LOOKING FOR ANSWERS.
+        NOW SOMETHING IS LOOKING FOR ME."
+    </div>
+
+</section>
+
+<section class="dark" id="timeline">
+
+    <h2 class="section-title">TIMELINE</h2>
+
+    <div class="content">
+        A reconstruction of the events surrounding Verity.
+        All dates are fictional.
+    </div>
+
+    <div class="timeline">
+
+        <div class="event">
+            <h3>01 — THE BEGINNING</h3>
+            <p>
+                Verity begins documenting unusual events
+                happening around his Minecraft world.
+            </p>
+        </div>
+
+        <div class="event">
+            <h3>02 — THE FIRST SIGNAL</h3>
+            <p>
+                Strange messages begin appearing in chat.
+                Some of them seem to know things about him.
+            </p>
+        </div>
+
+        <div class="event">
+            <h3>03 — THE UNDERGROUND ARCHIVE</h3>
+            <p>
+                Verity discovers a hidden room filled with
+                books containing information about his past.
+            </p>
+        </div>
+
+        <div class="event">
+            <h3>04 — THE DISAPPEARANCE</h3>
+            <p>
+                His last known recording ends abruptly.
+                Nobody knows what happened after that.
+            </p>
+        </div>
+
+        <div class="event">
+            <h3>05 — THE LAST MESSAGE</h3>
+            <p>
+                A new message appears in the world.
+                It is signed with his username.
+                The message reads: "DON'T TRUST THE SAVE."
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="secrets">
+
+    <h2 class="section-title">HIDDEN DATA</h2>
+
+    <div class="content">
+        Some information was recovered from damaged files.
+        Not everything could be restored.
+    </div>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <h3>FILE_001</h3>
+            <p>Subject: Verity</p>
+            <p>Last known status: Missing.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>FILE_002</h3>
+            <p>Location: 0, -64, 0</p>
+            <p>Structure: Unidentified.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>FILE_003</h3>
+            <p>Recovered message:</p>
+            <p>"HE CAN STILL HEAR US."</p>
+        </div>
+
+    </div>
+
+    <br><br>
+
+    <p class="secret" onclick="revealSecret()">
+        [ CLICK TO DECRYPT UNKNOWN FILE ]
+    </p>
+
+    <div class="secret-message" id="secretMessage">
+        ERROR 404 — FILE NOT FOUND.
+        <br><br>
+        JUST KIDDING.
+        <br><br>
+        "IF YOU ARE READING THIS, THEN HE HAS FOUND YOU TOO."
+        <br><br>
+        END OF TRANSMISSION.
+    </div>
+
+</section>
+
+<footer>
+    <h2>VERITY.</h2>
+    <br>
+    <p>THE WORLD IS NOT WHAT IT SEEMS.</p>
+    <br>
+    <p>UNOFFICIAL FAN-MADE ARCHIVE</p>
+    <p>INSPIRED BY THATMOB'S MINECRAFT ARG</p>
+    <br>
+    <p>ALL ADDITIONAL LORE ON THIS PAGE IS FICTIONAL.</p>
+</footer>
+
+<script>
+function revealSecret() {
+    const message = document.getElementById("secretMessage");
+    message.classList.toggle("show");
+}
+</script>
+
+</body>
+</html>
